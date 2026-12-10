@@ -32,7 +32,7 @@ in {
   system = {
     common = [
       home-manager fd bottom gnuplot emacs-nox git
-      ispell nixfmt silver-searcher nodejs
+      ispell nixfmt silver-searcher-ng nodejs
     ];
     linux = [ perf gparted e2fsprogs dosfstools ntfsprogs dnsutils ];
     linuxPrinting = [

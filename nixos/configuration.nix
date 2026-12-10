@@ -120,7 +120,7 @@
     gnuplot
     perf
     emacs-nox
-    ispell nixfmt silver-searcher
+    ispell nixfmt silver-searcher-ng
     nodejs
     gparted e2fsprogs dosfstools ntfsprogs
   ];
