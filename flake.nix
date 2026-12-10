@@ -114,8 +114,22 @@
       darwinPkgsUnstable = import nixpkgs-unstable {
         system = darwinSystem;
       };
+      # 26.11 removed buildGo125Module, which sops-install-secrets on the sops-nix fork still
+      # names (upstream master moved to buildGoModule). Build it with the default Go instead;
+      # drop this once the fork's branch is rebased onto upstream.
+      sopsInstallSecretsGo =
+        { pkgs, lib, ... }:
+        {
+          sops.package =
+            (import sops-nix {
+              pkgs = pkgs // {
+                callPackage = lib.callPackageWith (pkgs // { buildGo125Module = pkgs.buildGoModule; });
+              };
+            }).sops-install-secrets;
+        };
       commonModules = [
         sops-nix.homeManagerModules.sops
+        sopsInstallSecretsGo
         hunk.homeManagerModules.default
         homelab.homeManagerModules.fleetCockpit
         homelab.homeManagerModules.motionSyncthing
@@ -143,6 +157,7 @@
         let
           sharedModules = [
             sops-nix.nixosModules.sops
+            sopsInstallSecretsGo
             ./nixos/nix_private_repos.nix
             ./nixos/build_cluster.nix
             ./nixos/linux_configuration.nix
@@ -181,6 +196,7 @@
         let
           commonDarwinModules = [
             sops-nix.darwinModules.sops
+            sopsInstallSecretsGo
             ./nixos/nix_private_repos.nix
             ./nixos/darwin_build_cluster.nix
             nix-homebrew.darwinModules.nix-homebrew
