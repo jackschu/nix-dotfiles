@@ -20,7 +20,7 @@ let
   ])
   ++ lib.optional (agentTools != null) agentTools.claude-agent-acp
   ++ lib.optional (tixPkg != null) tixPkg
-  ++ lib.optionals pkgs.stdenv.isLinux (with pkgs; [
+  ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux (with pkgs; [
     # Linux needs explicit Swift toolchain/LSP; macOS gets sourcekit-lsp from Xcode.
     swift
     sourcekit-lsp
@@ -37,13 +37,13 @@ let
       hash = "sha256-jVZpnwpcQ3sXE4hXQIHKzQgEE13pqE3fGqdRMjb1AOQ=";
     };
     buildPhase = let
-      ext = if pkgs.stdenv.isDarwin then "dylib" else "so";
-      flag = if pkgs.stdenv.isDarwin then "-dynamiclib" else "-shared";
+      ext = if pkgs.stdenv.hostPlatform.isDarwin then "dylib" else "so";
+      flag = if pkgs.stdenv.hostPlatform.isDarwin then "-dynamiclib" else "-shared";
     in ''
       cc ${flag} -fPIC -o libtree-sitter-swift.${ext} -I src src/parser.c src/scanner.c
     '';
     installPhase = let
-      ext = if pkgs.stdenv.isDarwin then "dylib" else "so";
+      ext = if pkgs.stdenv.hostPlatform.isDarwin then "dylib" else "so";
     in ''
       mkdir -p $out/lib
       cp libtree-sitter-swift.${ext} $out/lib/
