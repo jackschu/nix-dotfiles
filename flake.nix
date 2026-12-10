@@ -41,7 +41,7 @@
     };
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     emacs-overlay = {
       url = "github:nix-community/emacs-overlay";
@@ -57,12 +57,14 @@
     };
     tix = {
       url = "github:JRMurr/tix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     task_task = {
       url = "github:jackschu/task-task";
     };
     hunk = {
       url = "github:modem-dev/hunk";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     homelab = {
       url = "github:meetcassette/single?dir=infra/homelab";
