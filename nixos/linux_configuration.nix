@@ -19,6 +19,8 @@ in
 
   # Networking
   networking.networkmanager.enable = true;
+  # ModemManager probes new serial devices, which gets in the way of flashing and monitoring ZMK keyboards.
+  networking.modemmanager.enable = false;
   networking.nameservers = [ "8.8.8.8" "8.8.4.4" ];
 #  networking.enableIPv6 = false;
 
@@ -77,7 +79,7 @@ in
   users.users.${username} = {
     isNormalUser = true;
     description = userDescription;
-    extraGroups = [ "networkmanager" "wheel" "docker" "kvm" ];
+    extraGroups = [ "networkmanager" "wheel" "docker" "kvm" "dialout" ];
     packages = packages.user.linux;
   };
 
