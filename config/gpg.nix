@@ -34,7 +34,8 @@ in
       behavior = "drop";
       key = "2A0AF30A3BD43ABB";
     };
-    programs.jujutsu.settings.git.sign-on-push = false;
+    # Signing back on: "~signed() & mine()" here, with behavior = "own" above.
+    programs.jujutsu.settings.revsets.git-sign-on-push = "none()";
 
     # Import GPG key from sops secret after decryption
     home.activation.importGpgKey = lib.hm.dag.entryAfter [ "sops-nix" ] ''
