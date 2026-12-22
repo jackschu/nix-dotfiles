@@ -51,8 +51,10 @@
     # GNU ELPA regenerates release tarballs, so nixpkgs' pinned org hash drifts.
     # Pin it here instead; bump the version in the URL to match nixpkgs' org
     # (emacs_package.nix asserts they agree), then: nix flake update org-elpa
+    # Once org has a newer release, ELPA serves the old one only as .tar.lz with an lzip
+    # Content-Encoding, which Nix's fetcher rejects, so the pinned .tar 404s: bump then.
     org-elpa = {
-      url = "https://elpa.gnu.org/packages/org-9.8.10.tar";
+      url = "https://elpa.gnu.org/packages/org-9.8.13.tar";
       flake = false;
     };
     tix = {

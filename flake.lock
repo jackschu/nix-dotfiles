@@ -406,11 +406,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795021202,
-        "narHash": "sha256-bccldzkyxvm8FuwT3buRc6hmre0qNSWQi6HqfFPHVQg=",
+        "lastModified": 1797876656,
+        "narHash": "sha256-BBhaz2Giqsd6gyQzviOUh5LIFozsGGOkTO1BRCBEKiE=",
         "owner": "nix-community",
         "repo": "emacs-overlay",
-        "rev": "882675ce755919a401a530b2c09b4e1e360ba962",
+        "rev": "2caf286e986396f7b5d7d012e65d4bb375e16686",
         "type": "github"
       },
       "original": {
@@ -1683,14 +1683,14 @@
     "org-elpa": {
       "flake": false,
       "locked": {
-        "lastModified": 1788167546,
-        "narHash": "sha256-NGXEAOE5E59YLeT+K1e3Gr2zK1GcAilBli4CDYO/6oU=",
+        "lastModified": 1795644458,
+        "narHash": "sha256-JLsM2TPMtKsvifqZ+emB/rSohF899cNXt4wpj+7O06E=",
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/org-9.8.10.tar"
+        "url": "https://elpa.gnu.org/packages/org-9.8.13.tar"
       },
       "original": {
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/org-9.8.10.tar"
+        "url": "https://elpa.gnu.org/packages/org-9.8.13.tar"
       }
     },
     "plasma-manager": {
