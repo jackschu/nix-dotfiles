@@ -1,14 +1,14 @@
 diff --git a/src/modules/nix_shell.rs b/src/modules/nix_shell.rs
 --- a/src/modules/nix_shell.rs
 +++ b/src/modules/nix_shell.rs
-@@ -83,7 +83,9 @@
-                 _ => None,
-             })
-             .map(|variable| match variable {
--                "name" => context.get_env("name").map(Ok),
-+                "name" => context
-+                    .get_env("name")
-+                    .map(|name| Ok(name.strip_suffix("-env").unwrap_or(&name).to_string())),
-                 "level" => context.get_env("NIX_SHELL_LEVEL").map(Ok),
-                 _ => None,
-             })
+@@ -73,7 +73,9 @@ pub fn module<'a>(context: &'a Context) -> Option<Module<'a>> {
+     };
+ 
+     let map_variable = |variable: &str| match variable {
+-        "name" => context.get_env("name"),
++        "name" => context
++            .get_env("name")
++            .map(|name| name.strip_suffix("-env").map(str::to_string).unwrap_or(name)),
+         "level" => context.get_env("NIX_SHELL_LEVEL"),
+         _ => None,
+     };
